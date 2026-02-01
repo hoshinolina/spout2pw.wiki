@@ -10,11 +10,11 @@ For OBS-PWVideo, follow these instructions depending on your distro/environment:
 
 ### OBS Flatpak users
 
-Grab the file ending in **.flatpak** from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases).
+Grab the file ending in **.flatpak** from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). [Direct link](https://github.com/hoshinolina/obs-pwvideo/releases/download/0.1.1/com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak)
 
 Then install it with:
 
-    flatpak install ./com.obsproject.Studio.Plugin.OBSPWVideo-(VERSION NUMBER)-stable.flatpak
+    flatpak install ./com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak
 
 This will be released on Flathub Soon™ to make this easier.
 
