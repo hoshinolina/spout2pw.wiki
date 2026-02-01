@@ -83,6 +83,10 @@ That's it! You should now see your Spout2 video in OBS.
 * Source selection in obs-pwvideo so you don't need to connect the stream manually in qpwgraph
 * Proper multi-gpu/hybrid graphics support
 
+## App-specific hints
+
+* To make transparency work properly in VTube Studio, use the Color Picker background, set the color to fully black, and enable the "Transparent in capture" toggle.
+
 ## Known issues
 
 * Resizing/restarting the Spout2 stream is currently flaky. It works most of the time, but it can crash spout2pw or even OBS.
