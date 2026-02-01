@@ -78,6 +78,11 @@ Open up qpwgraph and find the video output and input nodes (they will have teal 
 
 That's it! You should now see your Spout2 video in OBS.
 
+## Planned improvements
+
+* Source selection in obs-pwvideo so you don't need to connect the stream manually in qpwgraph
+* Proper multi-gpu/hybrid graphics support
+
 ## Known issues
 
 * Resizing/restarting the Spout2 stream is currently flaky. It works most of the time, but it can crash spout2pw or even OBS.
