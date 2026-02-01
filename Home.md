@@ -1,5 +1,16 @@
 # Spout2PW: Spout2 on Linux bridge
 
+No more green screens, no more UI overlays! Use Spout2 output with Windows apps running in Proton, and send the video directly to OBS.
+
+https://github.com/user-attachments/assets/b6f4f5a3-518c-4c20-b3e7-af96a523c75d
+
+## Support
+
+If you like this tool, please help support my work!
+
+[![Github-sponsors](https://img.shields.io/github/sponsors/hoshinolina?label=Sponsor&logo=GitHub)](https://lina.yt/sponsor)
+[![Ko-Fi](https://shields.io/badge/ko--fi-Tip-ff5f5f?logo=ko-fi)](https://lina.yt/kofi)
+
 ## Installation
 
 You need to install Spout2PW (the Proton/Wine part) and OBS-PWVideo (the OBS plugin).
