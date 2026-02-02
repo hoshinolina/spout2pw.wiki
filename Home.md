@@ -96,7 +96,7 @@ Then, simply launch the app/game.
 
 **Hint:** *It is recommended to disable the Steam Overlay (under General) unless you plan to use it, since it can cause trouble (keyboard shortcut issues, extra load, etc.). This has nothing to do with Spout2PW, it's just generally a good idea.*
 
-**Important: If the game fails to start with no error messages, you are probably using the Flatpak version of Steam. In that case, see the following section.**
+**Important: If the app/game fails to start with no error messages, you are probably using the Flatpak version of Steam. In that case, see the following section.**
 
 ### With Steam (Flatpak)
 
