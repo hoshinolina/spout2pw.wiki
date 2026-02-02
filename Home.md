@@ -89,6 +89,7 @@ That's it! You should now see your Spout2 video in OBS.
 
 ## Known issues
 
+* Steam Flatpak is not supported yet (see #10 and #13)
 * Resizing/restarting the Spout2 stream is currently flaky. It works most of the time, but it can crash spout2pw or even OBS.
 * Hybrid graphics isn't properly supported yet. You have to run both OBS and the Spout2 app on the same GPU (it might or might not work if you don't).
 * Hybrid graphics with the NVidia proprietary driver and another GPU is likely completely broken. Please use NVK if you want to use hybrid graphics with an NVidia card.
