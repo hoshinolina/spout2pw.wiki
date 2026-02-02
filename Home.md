@@ -92,7 +92,7 @@ Then, simply launch the app/game.
 
 <img width="505" height="308" alt="Steam Compatibility settings screenshot" src="https://github.com/user-attachments/assets/02f8bb62-7c9b-40db-b908-e2480a33296b" /><img width="505" height="308" alt="Steam General settings screenshot configured for Spout2PW" src="https://github.com/user-attachments/assets/563379cc-b02a-4715-a7c9-2c6077ff9916" />
 
-**Hint:** *If the path is under your home directory, you can use `~` instead of typing it out. For example, if Spout2PW is under `/home/lina/spout2pw/spout2pw.sh`, you can just use `~/spout2pw/spout2pw.sh %command%` instead.*
+**Hint:** *If the path is under your home directory, you can use `~` instead of typing it out. For example, if Spout2PW is under `/home/lina/spout2pw/spout2pw.sh`, you can just use `~/spout2pw/spout2pw.sh %command%` instead. This works almost everywhere on Linux!*
 
 **Hint:** *It is recommended to disable the Steam Overlay (under General) unless you plan to use it, since it can cause trouble (keyboard shortcut issues, extra load, etc.). This has nothing to do with Spout2PW, it's just generally a good idea.*
 
