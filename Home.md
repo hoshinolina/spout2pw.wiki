@@ -168,3 +168,7 @@ That's it! You should now see your Spout2 video in OBS.
 * Resizing/restarting the Spout2 stream is currently flaky. It works most of the time, but it can crash spout2pw or even OBS.
 * Hybrid graphics isn't properly supported yet (it might or might not work).
 * Hybrid graphics with the NVidia proprietary driver and another GPU is likely completely broken. Please use NVK if you want to use hybrid graphics with an NVidia card.
+
+## What about native Linux apps?
+
+Spout2PW uses [libfunnel](https://github.com/hoshinolina/libfunnel/) under the hood, which is a library I developed to make creating PipeWire video streams easy. In other words, it's analogous to the Spout2 SDK on Windows itself. If you are an application developer and you want to add PipeWire video support to a native Linux build of your app, please check out that repo! The raw PipeWire API is extremely complicated and difficult to use, so libfunnel exists to bridge the gap and take care of all the details for you.
