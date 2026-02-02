@@ -11,86 +11,160 @@ If you like this tool, please help support my work!
 [![Github-sponsors](https://img.shields.io/github/sponsors/hoshinolina?label=Sponsor&logo=GitHub)](https://lina.yt/sponsor)
 [![Ko-Fi](https://shields.io/badge/ko--fi-Tip-ff5f5f?logo=ko-fi)](https://lina.yt/kofi)
 
+## What is this?
+
+Spout2PW is an extension for Proton/Wine that bridges [Spout2](https://spout.zeal.co/) video streams into [PipeWire](https://pipewire.org/) video streams.
+
+Spout2 is an app-to-app video streaming technology for Windows, and PipeWire is a general audio/video streaming framework for Linux. When you run a Windows app with Spout2 support under Proton/Wine, Spout2PW takes its Spout2 streams out from the "virtual Windows world" and seamlessly converts them to PipeWire streams in the "native Linux world".
+
+Then, you can use [OBS-PWVideo](https://github.com/hoshinolina/obs-pwvideo) to add them as a source directly in the Linux version of OBS.
+
 ## Installation
 
-You need to install Spout2PW (the Proton/Wine part) and OBS-PWVideo (the OBS plugin).
+You need to install both Spout2PW (the Proton/Wine extension) and OBS-PWVideo (the OBS plugin).
 
-Grab the latest Spout2PW tarball from the [releases page](https://github.com/hoshinolina/spout2pw/releases) and extract it somewhere. Since Steam, Proton, etc. usually run in a runtime/sandbox, this should be somewhere accessible, such as your home directory.
+Grab the latest Spout2PW release (named **spout2pw-x.x.x-bin.tar.gz**) from the [releases page](https://github.com/hoshinolina/spout2pw/releases) and extract it. You should normally extract it somewhere in your home directory (if you use Steam Flatpak see [that section](#with-steam-flatpak) for special considerations).
 
-For OBS-PWVideo, follow these instructions depending on your distro/environment:
+Spout2PW comes in a folder with a version number, such as **spout2pw-0.1.2** (this is to make it clear what version you downloaded/extracted). To be able to update it more easily, you might want to rename it to just **spout2pw**. That way, when you update it, you won't have to change the Steam launch settings. This would look like this:
+
+<img width="686" height="334" alt="Screenshot of Spout2PW extracted to ~/spout2pw" src="https://github.com/user-attachments/assets/4bfb14c8-7668-47c9-aebf-7240fdbdc022" />
+
+Inside the folder, **spout2pw.sh** is the main launcher for Spout2PW. Please don't move or change any other files, as they are needed for the launcher to work.
+
+The example paths in this guide assume you have set it up like this, although of course you are free to use any path you like.
+
+To install OBS-PWVideo, follow these instructions depending on your distro/environment:
 
 ### OBS Flatpak users
 
+**Hint:** *Don't know if you're using OBS Flatpak or not? Go to Help ➞ Log Files ➞ View Current Log and scroll down a bit. If you see **Flatpak Branch** mentioned, you are using Flatpak. If you are using an immutable distro such as SteamOS, Bazzite, etc., then you are probably using Flatpak.*
+
 Grab the file ending in **.flatpak** from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). [Direct link](https://github.com/hoshinolina/obs-pwvideo/releases/download/0.1.1/com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak)
 
-Then install it with:
+You should be able to install it by double-clicking it. You can also use the terminal:
 
-    flatpak install ./com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak
+    flatpak install --user ./com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak
 
 This will be released on Flathub Soon™ to make this easier.
 
 ### Fedora users
 
-The plugin is available as a package called `obs-studio-plugin-pwvideo`. Just install it with your favorite package manager frontend, or:
+The plugin is available directly in Fedora as a package called **obs-studio-plugin-pwvideo**. Just install it with your favorite package manager app (where you install your software), or from the terminal:
 
-    dnf install --refresh obs-studio-plugin-pwvideo
+    sudo dnf install obs-studio-plugin-pwvideo
 
 ### Other distros
 
-You can try the binary package from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases), or build it yourself manually.
+You can try the binary package from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases), or build it yourself manually. A portable build that should just work for most users is coming soon.
 
 ## Usage
 
-Spout2PW works with either [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher) to run apps outside of Steam, or with Steam itself.
+Spout2PW works with either [**umu-launcher**](https://github.com/Open-Wine-Components/umu-launcher) to run apps outside of Steam, or with Steam directly. Regardless of what method you choose, you will be running Windows apps (with Spout2 support) through a *Compatibility Tool* which is some version of [**Proton**](https://en.wikipedia.org/wiki/Proton_(software)) (which is itself a version of [**Wine**](https://www.winehq.org/)).
 
 Currently supported Wine/Proton versions:
 
-* Proton 10 Experimental (Valve)
-* GE-Proton 10-29 or newer
+* Proton Experimental 10 (Steam built-in)
+* [GE-Proton](https://github.com/GloriousEggroll/proton-ge-custom) 10-29 or newer (umu-launcher, Flatpak extension, manual install, etc.)
 
-Spout2PW requires features only available in Proton 10+ and Wine 11+. Older versions will not be supported. Wine 11+ support is not yet done but is planned.
+**Note:** *Spout2PW requires features only available in Proton 10+ and Wine 11+. Older versions will not be supported. Wine 11+ support is not yet done but is planned. If you try to use an incompatible version, Spout2PW will show an error message box.*
+
+The Steam instructions depend on whether you're using Steam Flatpak, or a native Steam package. If you don't know, you can find out like this:
+
+1. Launch steam and go to the settings dialog
+1. Click on **Storage**
+1. Look at the path above the disk usage numbers
+
+If it says **.VAR/APP/COM.VALVESOFTWARE.STEAM**, you are using Flatpak and you should go to the [Flatpak section](#with-steam-flatpak). Otherwise, continue on to the [non-Flatpak](#with-steam-non-flatpak) section.
+
+<img width="425" height="159" alt="Screenshot of the Steam Storage settings dialog" src="https://github.com/user-attachments/assets/3a433151-57ea-4c44-a0bb-1daf2b920864" />
+
+### With Steam (non-Flatpak)
+
+1. Under the game/app you want to run, click on the gear icon and select **Properties**.
+1. Under **Compatibility**, tick **Force the use of a specific Steam Play compatibility tool** and select one of the supported Proton versions from the list above (you probably want **Proton Experimental** unless you have installed something else yourself).
+1. Under **General**, change the launch options to:
+
+    `/path/to/spout2pw/spout2pw.sh %command%`
+
+   Where `/path/to/spout2pw` is the path where you extracted Spout2PW.
+
+Then, simply launch the app/game.
+
+<img width="505" height="308" alt="Steam Compatibility settings screenshot" src="https://github.com/user-attachments/assets/02f8bb62-7c9b-40db-b908-e2480a33296b" /><img width="505" height="308" alt="Steam General settings screenshot configured for Spout2PW" src="https://github.com/user-attachments/assets/563379cc-b02a-4715-a7c9-2c6077ff9916" />
+
+**Hint:** *If the path is under your home directory, you can use `~` instead of typing it out. For example, if Spout2PW is under `/home/lina/spout2pw/spout2pw.sh`, you can just use `~/spout2pw/spout2pw.sh %command%` instead.*
+
+**Hint:** *It is recommended to disable the Steam Overlay (under General) unless you plan to use it, since it can cause trouble (keyboard shortcut issues, extra load, etc.). This has nothing to do with Spout2PW, it's just generally a good idea.*
+
+**Important: If the game fails to start with no error messages, you are probably using the Flatpak version of Steam. In that case, see the following section.**
+
+### With Steam (Flatpak)
+
+**IMPORTANT: There is a [bug](https://github.com/ValveSoftware/steam-for-linux/issues/12698) in Steam/Proton that can cause Proton Experimental not to work with Flatpak in some cases (whether you use Spout2PW or not). Spout2PW now includes a workaround for this. If you want to run an app/game with Proton Experimental without Spout2PW and you find it doesn't launch at all, change the launch options to `LD_AUDIT= %command%` (that's with a space between `=` and `%command%`).**
+
+The Flatpak version of Steam runs in a sandbox and can't access Spout2PW in your home directory by default. To make it work, you have two options:
+
+#### Method 1: Using the Flatpak Steam home directory
+
+When Steam runs inside Flatpak, the home directory it sees (which we call `~`) is actually the directory `~/.var/app/com.valvesoftware.Steam/` (where `~` is your real home directory). For example, if your home directory is `/home/lina`, then a real file at `/home/lina/.var/app/com.valvesoftware.Steam/X` would show up to Steam as if it were `/home/lina/X`.
+
+You can move Spout2PW into `~/.var/app/com.valvesoftware.Steam/` to make it accessible to Steam (if you are using a graphical file manager, you might need to enable an option to *Show hidden files/directories* to see the `.var` folder). Then, in the Steam launch options, use `~` to represent that entire subfolder.
+
+For example, if your username is **lina**, you can move the main Spout2PW folder `spout2pw` into this path:
+
+    /home/lina/.var/app/com.valvesoftware.Steam/
+
+Which would look like this:
+
+<img width="915" height="333" alt="spout2pw-steam-flatpak" src="https://github.com/user-attachments/assets/10131283-f11a-473a-a33c-ecd6789ab3ff" />
+
+And then set the Steam launch options to:
+
+    ~/spout2pw/spout2pw.sh %command%
+
+Don't forget to also change the compatibility tool as described in the [non-Flatpak section](#with-steam-non-flatpak).
+
+#### Method 2: Adding extra Flatpak permissions
+
+Another option is to grant Steam access to the Spout2PW directory directly. For example, if Spout2PW is in a folder called `spout2pw` in your home directory, that is, `~/spout2pw`, then you can run this command in a terminal:
+
+    flatpak override --user com.valvesoftware.Steam --filesystem=~/spout2pw
+
+Then you can follow the normal instructions in the [non-Flatpak section](#with-steam-non-flatpak).
 
 ### With umu-launcher
 
 Prefix the spout2pw launcher script to `umu-run`, like this:
 
-    .../path/to/spout2pw-version/spout2pw.sh umu-run your-favorite-app.exe
+    ~/spout2pw/spout2pw.sh umu-run your-favorite-app.exe
 
 You can use the usual umu-launcher environment variables.
 
-### With Steam
+**Hint:** *If you want to run VTube Studio with umu-launcher, you have to pass the `-nosteam` argument, like so:*
 
-1. Under the game/app you want to run, go to the gear icon → **Properties**.
-1. Under **Compatibility**, tick **Force the use of a specific Steam Play compatibility tool** and select one of the supported Proton versions from the list above (you probably want **Proton Experimental** unless you have installed something else).
-1. Under **General**, change the launch options to:
-
-    `.../path/to/spout2pw-version/spout2pw.sh %command%`
-
-The simply launch the app/game.
+    ~/spout2pw/spout2pw.sh umu-run "~/.local/share/Steam/steamapps/common/VTube Studio/VTube Studio.exe" -nosteam
 
 ### Connecting the stream
 
-Once your app is running under spout2pw, launch OBS and add a **PipeWire Video** source to your scene.
+Once your app is running under Spout2PW, launch OBS and add a **PipeWire Video** source to your scene.
 
 You currently need to connect the source manually to the spout2pw stream. To do this, use a tool such as [qpwgraph](https://github.com/rncbc/qpwgraph) (available as a package on most distros and [on Flathub](https://flathub.org/en/apps/org.rncbc.qpwgraph)).
 
 Open up qpwgraph and find the video output and input nodes (they will have teal colored nodes). Then, drag from the **output_1** port to the **input_1** port to connect them. To make the connection persist when either the Spout2 source or OBS are restarted, click the **Activated** button in the toolbar.
 
+<img width="827" height="397" alt="qpwgraph screenshot showing the nodes connected" src="https://github.com/user-attachments/assets/ae3cd43d-4fb8-4df8-8f32-c1f37fa67491" />
+
 That's it! You should now see your Spout2 video in OBS.
+
+**Hint:** *To make transparency work properly in VTube Studio, use the Color Picker background, set the color to fully black, and enable the "Transparent in capture" toggle.*
 
 ## Planned improvements
 
 * Source selection in obs-pwvideo so you don't need to connect the stream manually in qpwgraph
 * Proper multi-gpu/hybrid graphics support
 
-## App-specific hints
-
-* To make transparency work properly in VTube Studio, use the Color Picker background, set the color to fully black, and enable the "Transparent in capture" toggle.
-
 ## Known issues
 
-* Steam Flatpak is not supported yet (see #10 and #13)
 * Resizing/restarting the Spout2 stream is currently flaky. It works most of the time, but it can crash spout2pw or even OBS.
-* Hybrid graphics isn't properly supported yet. You have to run both OBS and the Spout2 app on the same GPU (it might or might not work if you don't).
+* Hybrid graphics isn't properly supported yet (it might or might not work).
 * Hybrid graphics with the NVidia proprietary driver and another GPU is likely completely broken. Please use NVK if you want to use hybrid graphics with an NVidia card.
-
