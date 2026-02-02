@@ -167,7 +167,11 @@ That's it! You should now see your Spout2 video in OBS.
 
 Compared to the [OBS Spout2 Plugin](https://github.com/Off-World-Live/obs-spout2-plugin), Spout2PW adds one extra buffer copy on-GPU (it has to copy the image out of the Spout2 texture and into a PipeWire buffer texture). Since all the copying happens on the GPU, this should not have much performance impact. PipeWire video sharing itself is much more efficient and better designed than Spout2, so it should add practically no significant overhead. In exchange, it does use more GPU memory, since it uses multiple buffers to avoid having to block on reads/writes of a single buffer (Spout2PW configures around 6 video frames' worth).
 
-Spout2PW should not cause any additional "frame sync" issues, and in fact should behave better than the native Spout2 plugin (since it does not properly synchronize Spout2 texture access, while Spout2PW does). The way it works is that when OBS wants to render a new frame, it "asks" Spout2PW to grab a Spout2 frame and send it over (Spout2PW runs locked to the OBS frame rate). The app sending frames via Spout2 itself usually runs on its own frame clock, so you might have some skipped/duplicated frames depending on the timing (this is the same on Windows).
+Spout2PW should not cause any additional "frame sync" issues, and in fact should behave better than the native Spout2 plugin (since it does not properly synchronize Spout2 texture access, while Spout2PW does). The way it works is that when OBS wants to render a new frame, it "asks" Spout2PW to grab a Spout2 frame and send it over (Spout2PW runs locked to the OBS frame rate). The app sending frames via Spout2 itself usually runs on its own frame clock, so you might have some skipped/duplicated frames depending on the timing (this is the same on Windows). If OBS runs at a slower frame rate (e.g. 30FPS stream with a 60FPS locked source app), then Spout2PW will only trigger and copy data at the OBS rate.
+
+Spout2PW itself has zero latency, and obs-pwvideo generally adds a latency of ~one frame, though a fully zero-latency (synchronous) mode is planned.
+
+Unlike Spout2, PipeWire does not do anything until both sides are connected and running, so if you don't start OBS or don't connect the stream, Spout2PW will simply be idle and use no CPU/GPU time (the sending app will still write frames to the Spout2 texture unless you turn off the sender, though).
 
 ## Known issues
 
