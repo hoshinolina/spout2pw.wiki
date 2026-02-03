@@ -167,6 +167,14 @@ That's it! You should now see your Spout2 video in OBS.
 
 ## Common issues
 
+### The stream runs really slow, at 1 FPS
+
+You are probably using an old version of PipeWire, see [this section](#issues-with-old-pipewire-versions).
+
+### Random problems resizing/restarting the Spout2 stream
+
+This is known to be flaky right now, due to a combination of Spout2 being quite a messy/unreliable design and Proton/Wine bugs. Please avoid resizing your sources while streaming. Spout2PW already includes some workarounds for this, but it is likely impossible to fully fix without fixing the underlying Proton/Wine bugs, so it will take some time.
+
 ### My character displays properly, but the background is not transparent but rather a blended color / haze / etc.
 
 Make sure the background in your sender app is black. This is usually the only way to get *correct* alpha blending (it will result in what we call correct *premultiplied alpha* output, which matches the blend mode in the Spout2 OBS plugin named as such).
@@ -178,14 +186,6 @@ A lot of source application developers don't understand this whole alpha mess, a
 While it would be possible to support "non-premultiplied" alpha in Spout2PW the same way it works in the OBS Spout2 plugin, it would require adding hundreds of lines of code (requires adding an entire Vulkan render pass), and it still wouldn't give you the intended, correct transparency, so this is not a priority. Please, pretty please, just tell your app developer to switch to premultiplied (which usually just means having a transparent black background). It will help people using Spout2 on Windows too.
 
 If you are an application developer, please read [this](https://www.realtimerendering.com/blog/gpus-prefer-premultiplication/) and [this](https://amindforeverprogramming.blogspot.com/2013/07/why-alpha-premultiplied-colour-blending.html) to learn more. If you're wondering how to "cut" the character out of the background to send to Spout2, the answer is, you simply can't do that (correctly). You have to render to a buffer with a transparent background *first*, send that to Spout2, then composite that on top of your background if you want to show a non-black background to the user inside your app.
-
-### The stream runs really slow, at 1 FPS
-
-You are probably using an old version of PipeWire, see [this section](#issues-with-old-pipewire-versions).
-
-### Random problems resizing/restarting the Spout2 stream
-
-This is known to be flaky right now, due to a combination of Spout2 being quite a messy/unreliable design and Proton/Wine bugs. Please avoid resizing your sources while streaming. Spout2PW already includes some workarounds for this, but it is likely impossible to fully fix without fixing the underlying Proton/Wine bugs, so it will take some time.
 
 ### Issues with hybrid graphics (multiple GPUs)
 
