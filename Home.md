@@ -167,6 +167,18 @@ That's it! You should now see your Spout2 video in OBS.
 
 ## Common issues
 
+### My character displays properly, but the background is not transparent but rather a blended color / haze / etc.
+
+Make sure the background in your sender app is black. This is usually the only way to get *correct* alpha blending (it will result in what we call correct *premultiplied alpha* output, which matches the blend mode in the Spout2 OBS plugin named as such).
+
+A lot of people use "Default" blending with the OBS Spout2 plugin and think it works, however 99.9% of the time this is *mathematically wrong* and will cause subtly thicker/colored/incorrect outlines for your character (and also makes it harder for OBS to render, causing scaling edge issues or extra GPU load depending on the method). It is impossible to output **correct** non-premultiplied alpha in a source application without going out of your way to do it.
+
+A lot of source application developers don't understand this whole alpha mess, and tell their users to use "Default" blending thinking it will remove the background. While it kind of will, it will cause other subtle issues. Essentially, GPUs simply do not support "non-premultiplied" alpha properly for the kinds of things you want to use Spout2 for (it also causes other problems too).
+
+While it would be possible to support "non-premultiplied" alpha in Spout2PW the same way it works in the OBS Spout2 plugin, it would require adding hundreds of lines of code (requires adding an entire Vulkan render pass), and it still wouldn't give you the intended, correct transparency, so this is not a priority. Please, pretty please, just tell your app developer to switch to premultiplied (which usually just means having a transparent black background). It will help people using Spout2 on Windows too.
+
+If you are an application developer, please read [this](https://www.realtimerendering.com/blog/gpus-prefer-premultiplication/) and [this](https://amindforeverprogramming.blogspot.com/2013/07/why-alpha-premultiplied-colour-blending.html) to learn more. If you're wondering how to "cut" the character out of the background to send to Spout2, the answer is, you simply can't do that (correctly). You have to render to a buffer with a transparent background *first*, send that to Spout2, then composite that on top of your background if you want to show a non-black background to the user inside your app.
+
 ### The stream runs really slow, at 1 FPS
 
 You are probably using an old version of PipeWire, see [this section](#issues-with-old-pipewire-versions).
