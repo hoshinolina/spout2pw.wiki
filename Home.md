@@ -21,6 +21,8 @@ Then, you can use [OBS-PWVideo](https://github.com/hoshinolina/obs-pwvideo) to a
 
 ## Installation
 
+**Important note for Linux Mint users:** Linux Mint ships an old version of PipeWire (1.0) that is problematic. See [this section](#issues-with-old-pipewire-versions) for more info and a workaround.
+
 You need to install both Spout2PW (the Proton/Wine extension) and OBS-PWVideo (the OBS plugin).
 
 Grab the latest Spout2PW release (named **spout2pw-x.x.x-bin.tar.gz**) from the [releases page](https://github.com/hoshinolina/spout2pw/releases) and extract it. You should normally extract it somewhere in your home directory (if you use Steam Flatpak see [that section](#with-steam-flatpak) for special considerations).
@@ -163,6 +165,22 @@ That's it! You should now see your Spout2 video in OBS.
 * Source selection in obs-pwvideo so you don't need to connect the stream manually in qpwgraph
 * Proper multi-gpu/hybrid graphics support
 
+## Common issues
+
+### The stream runs really slow, at 1 FPS
+
+You are probably using an old version of PipeWire, see [this section](#issues-with-old-pipewire-versions).
+
+### Random problems resizing/restarting the Spout2 stream
+
+This is known to be flaky right now, due to a combination of Spout2 being quite a messy/unreliable design and Proton/Wine bugs. Please avoid resizing your sources while streaming. Spout2PW already includes some workarounds for this, but it is likely impossible to fully fix without fixing the underlying Proton/Wine bugs, so it will take some time.
+
+### Issues with hybrid graphics (multiple GPUs)
+
+Hybrid graphics isn't fully correctly supported yet. It might or might not work. This will be fixed soon (Spout2PW has to make sure it runs on the same GPU as the Spout2 output app).
+
+In addition, hybrid graphics with the NVidia proprietary driver causes all sorts of problems. If you want to use hybrid graphics between an NVidia GPU and another vendor's GPU (for example, Spout2PW/Proton on one GPU and OBS on another), please use the NVK driver for NVidia instead of the proprietary driver. Otherwise, please make sure that both OBS and the app using Spout2 run on the same GPU.
+
 ## What's the performance like?
 
 Compared to the [OBS Spout2 Plugin](https://github.com/Off-World-Live/obs-spout2-plugin), Spout2PW adds one extra buffer copy on-GPU (it has to copy the image out of the Spout2 texture and into a PipeWire buffer texture). Since all the copying happens on the GPU, this should not have much performance impact. PipeWire video sharing itself is much more efficient and better designed than Spout2, so it should add practically no significant overhead. In exchange, it does use more GPU memory, since it uses multiple buffers to avoid having to block on reads/writes of a single buffer (Spout2PW configures around 5 video frames' worth).
@@ -173,11 +191,13 @@ Spout2PW itself has zero latency, and obs-pwvideo generally adds a latency of ~o
 
 Unlike Spout2, PipeWire does not do anything until both sides are connected and running, so if you don't start OBS or don't connect the stream, Spout2PW will simply be idle and use no CPU/GPU time (the sending app will still write frames to the Spout2 texture unless you turn off the sender, though).
 
-## Known issues
+### Issues with old PipeWire versions
 
-* Resizing/restarting the Spout2 stream is currently flaky. It works most of the time, but it can crash spout2pw or even OBS.
-* Hybrid graphics isn't properly supported yet (it might or might not work).
-* Hybrid graphics with the NVidia proprietary driver and another GPU is likely completely broken. Please use NVK if you want to use hybrid graphics with an NVidia card.
+Some distros such as Linux Mint ship an old PipeWire version (1.0.x) which does not currently work properly with Spout2PW. These old versions also won't work properly with Nvidia GPUs (even things like window capture can randomly glitch). For Linux Mint, you can work around this by installing [this PPA](https://launchpad.net/~savoury1/+archive/ubuntu/pipewire).
+
+Please consider switching to a distribution that ships more up-to-date software, such as [Fedora Linux](https://www.fedoraproject.org/)! Multimedia software and streaming are worlds that move quite quickly, and bugs are being actively fixed quite fast, so if you're stuck running old software you will probably have a worse experience.
+
+The author of Spout2PW (Lina) personally recommends [Fedora KDE Plasma](https://fedoraproject.org/kde/) for streaming. It comes with major updates every 6 months and is very well maintained, and we have several people working on multimedia/streaming! Lina also co-maintains the OBS package for Fedora, including the Browser Source plugin.
 
 ## What about native Linux apps?
 
