@@ -29,7 +29,7 @@ Grab the latest Spout2PW release (named **spout2pw-x.x.x-bin.tar.gz**) from the 
 
 Spout2PW comes in a folder with a version number, such as **spout2pw-0.1.2** (this is to make it clear what version you downloaded/extracted). To be able to update it more easily, you might want to rename it to just **spout2pw**. That way, when you update it, you won't have to change the Steam launch settings. This would look like this:
 
-<img width="686" height="334" alt="Screenshot of Spout2PW extracted to ~/spout2pw" src="https://github.com/user-attachments/assets/4bfb14c8-7668-47c9-aebf-7240fdbdc022" />
+<img width="686" alt="Screenshot of Spout2PW extracted to ~/spout2pw" src="https://github.com/user-attachments/assets/4bfb14c8-7668-47c9-aebf-7240fdbdc022" />
 
 Inside the folder, **spout2pw.sh** is the main launcher for Spout2PW. Please don't move or change any other files, as they are needed for the launcher to work.
 
@@ -41,13 +41,11 @@ To install OBS-PWVideo, follow these instructions depending on your distro/envir
 
 **Hint:** *Don't know if you're using OBS Flatpak or not? Go to Help ➞ Log Files ➞ View Current Log and scroll down a bit. If you see **Flatpak Branch** mentioned, you are using Flatpak. If you are using an immutable distro such as SteamOS, Bazzite, etc., then you are probably using Flatpak.*
 
-Grab the file ending in **.flatpak** from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). [Direct link](https://github.com/hoshinolina/obs-pwvideo/releases/download/0.1.1/com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak)
+OBS-PWVideo is available on Flathub. Search for **OBSPWVideo** in your software manager, or use the terminal to install it:
 
-You should be able to install it by double-clicking it. You can also use the terminal:
+    flatpak install com.obsproject.Studio.Plugin.OBSPWVideo
 
-    flatpak install --user ./com.obsproject.Studio.Plugin.OBSPWVideo-0.1.1-stable.flatpak
-
-This will be released on Flathub Soon™ to make this easier.
+<img width="752" alt="obspwvideo-flatpak" src="https://github.com/user-attachments/assets/fd854df2-e865-4ece-8237-85fa4343f192" />
 
 ### Fedora users
 
@@ -78,7 +76,7 @@ The Steam instructions depend on whether you're using Steam Flatpak, or a native
 
 If it says **.VAR/APP/COM.VALVESOFTWARE.STEAM**, you are using Flatpak and you should go to the [Flatpak section](#with-steam-flatpak). Otherwise, continue on to the [non-Flatpak](#with-steam-non-flatpak) section.
 
-<img width="425" height="159" alt="Screenshot of the Steam Storage settings dialog" src="https://github.com/user-attachments/assets/3a433151-57ea-4c44-a0bb-1daf2b920864" />
+<img width="425" alt="Screenshot of the Steam Storage settings dialog" src="https://github.com/user-attachments/assets/3a433151-57ea-4c44-a0bb-1daf2b920864" />
 
 ### With Steam (non-Flatpak)
 
@@ -92,7 +90,7 @@ If it says **.VAR/APP/COM.VALVESOFTWARE.STEAM**, you are using Flatpak and you s
 
 Then, simply launch the app/game.
 
-<img width="505" height="308" alt="Steam Compatibility settings screenshot" src="https://github.com/user-attachments/assets/02f8bb62-7c9b-40db-b908-e2480a33296b" /><img width="505" height="308" alt="Steam General settings screenshot configured for Spout2PW" src="https://github.com/user-attachments/assets/563379cc-b02a-4715-a7c9-2c6077ff9916" />
+<img width="505" alt="Steam Compatibility settings screenshot" src="https://github.com/user-attachments/assets/02f8bb62-7c9b-40db-b908-e2480a33296b" /><img width="505" alt="Steam General settings screenshot configured for Spout2PW" src="https://github.com/user-attachments/assets/563379cc-b02a-4715-a7c9-2c6077ff9916" />
 
 **Hint:** *If the path is under your home directory, you can use `~` instead of typing it out. For example, if Spout2PW is under `/home/lina/spout2pw/spout2pw.sh`, you can just use `~/spout2pw/spout2pw.sh %command%` instead. This works almost everywhere on Linux!*
 
@@ -118,7 +116,7 @@ For example, if your username is **lina**, you can move the main Spout2PW folder
 
 Which would look like this:
 
-<img width="915" height="333" alt="spout2pw-steam-flatpak" src="https://github.com/user-attachments/assets/10131283-f11a-473a-a33c-ecd6789ab3ff" />
+<img width="915" alt="spout2pw-steam-flatpak" src="https://github.com/user-attachments/assets/10131283-f11a-473a-a33c-ecd6789ab3ff" />
 
 And then set the Steam launch options to:
 
@@ -154,7 +152,7 @@ You currently need to connect the source manually to the spout2pw stream. To do 
 
 Open up qpwgraph and find the video output and input nodes (they will have teal colored nodes). Then, drag from the **output_1** port to the **input_1** port to connect them. To make the connection persist when either the Spout2 source or OBS are restarted, click the **Activated** button in the toolbar.
 
-<img width="827" height="397" alt="qpwgraph screenshot showing the nodes connected" src="https://github.com/user-attachments/assets/ae3cd43d-4fb8-4df8-8f32-c1f37fa67491" />
+<img width="827" alt="qpwgraph screenshot showing the nodes connected" src="https://github.com/user-attachments/assets/ae3cd43d-4fb8-4df8-8f32-c1f37fa67491" />
 
 That's it! You should now see your Spout2 video in OBS.
 
