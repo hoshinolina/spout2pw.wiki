@@ -148,6 +148,8 @@ You can use the usual umu-launcher environment variables.
 
 Once your app is running under Spout2PW, launch OBS and add a **PipeWire Video** source to your scene.
 
+<img width="661" alt="source" src="https://github.com/user-attachments/assets/bc4d61cf-c348-44f7-9c9f-d818fb0ffc31" />
+
 You currently need to connect the source manually to the spout2pw stream. To do this, use a tool such as [qpwgraph](https://github.com/rncbc/qpwgraph) (available as a package on most distros and [on Flathub](https://flathub.org/en/apps/org.rncbc.qpwgraph)).
 
 Open up qpwgraph and find the video output and input nodes (they will have teal colored nodes). Then, drag from the **output_1** port to the **input_1** port to connect them. To make the connection persist when either the Spout2 source or OBS are restarted, click the **Activated** button in the toolbar.
