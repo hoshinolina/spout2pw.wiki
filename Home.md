@@ -158,7 +158,15 @@ Open up qpwgraph and find the video output and input nodes (they will have teal 
 
 That's it! You should now see your Spout2 video in OBS.
 
-**Hint:** *To make transparency work properly in VTube Studio, use the Color Picker background, set the color to fully black, and enable the "Transparent in capture" toggle.*
+## App-specific tips
+
+### VTube Studio
+
+To make transparency work properly in VTube Studio, use the Color Picker background, set the color to fully black, and enable the "Transparent in capture" toggle.
+
+### VSeeFace
+
+To make transparency work properly, add the `--background-color '#000000'` argument to set the background color to black.
 
 ## Planned improvements
 
