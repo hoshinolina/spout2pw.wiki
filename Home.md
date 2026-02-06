@@ -1,6 +1,6 @@
 # Spout2PW: Spout2 on Linux bridge
 
-[Main website](https://spout2pw.lina.yt/)
+**[Main website](https://spout2pw.lina.yt/)**
 
 No more green screens, no more UI overlays! Use Spout2 output with Windows apps running in Proton, and send the video directly to OBS.
 
