@@ -40,3 +40,13 @@ For other distributions, please check your distribution documentation.
 This probably means you are using an old AMD card (GCN4 or older). The drivers [do not support this yet](https://gitlab.freedesktop.org/mesa/mesa/-/issues/5882). You will have to wait until this is supported, or use a newer GPU.
 
 AMD GCN5 and newer GPUs (RX Vega, 4-digit RX, or any Ryzen APU) are supported.
+
+### Your PipeWire version is too old
+
+Some Linux distributions such as Linux Mint ship an old PipeWire version (1.0.x) which does not currently work properly with Spout2PW. These old versions also won't work properly with Nvidia GPUs (even things like window capture can randomly glitch). You can check your PipeWire version by running the `pipewire --version` command in a terminal. The minimum required version for Spout2PW to work properly is PipeWire 1.2.7.
+
+For Linux Mint, you can work around this by installing [this PPA](https://launchpad.net/~savoury1/+archive/ubuntu/pipewire). If you need help upgrading PipeWire, please ask in a support community for your Linux distribution.
+
+If a newer PipeWire is not easily available for your distribution, please consider switching to one that ships more up-to-date software, such as [Fedora Linux](https://www.fedoraproject.org/)! Multimedia software and streaming are worlds that move quite quickly, and bugs are being actively fixed quite fast, so if you're stuck running old software you will probably have a worse experience.
+
+The author of Spout2PW (Lina) personally recommends [Fedora KDE Plasma](https://fedoraproject.org/kde/) for streaming. It comes with major updates every 6 months and is very well maintained, and we have several people working on multimedia/streaming! Lina also co-maintains the OBS package for Fedora, including the Browser Source plugin.
