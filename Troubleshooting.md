@@ -41,7 +41,7 @@ This probably means you are using an old AMD card (GCN4 or older). The drivers [
 
 AMD GCN5 and newer GPUs (RX Vega, 4-digit RX, or any Ryzen APU) are supported.
 
-### Your PipeWire version is too old
+## Your PipeWire version is too old
 
 Some Linux distributions such as Linux Mint ship an old PipeWire version (1.0.x) which does not currently work properly with Spout2PW. These old versions also won't work properly with Nvidia GPUs (even things like window capture can randomly glitch). You can check your PipeWire version by running the `pipewire --version` command in a terminal. The minimum required version for Spout2PW to work properly is PipeWire 1.2.7.
 
