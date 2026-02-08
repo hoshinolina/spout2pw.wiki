@@ -177,6 +177,8 @@ To make transparency work properly, add the `--background-color '#000000'` argum
 
 ## Common issues
 
+If you get an error message or things don't work properly, please see the [[Troubleshooting]] page.
+
 ### The stream runs really slow, at 1 FPS
 
 You are probably using an old version of PipeWire, see [this section](#issues-with-old-pipewire-versions).
