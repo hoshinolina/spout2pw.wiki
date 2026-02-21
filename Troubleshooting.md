@@ -50,6 +50,10 @@ This usually means that there is an issue with your GPU driver.
 
 Chances are you are using the Nvidia proprietary drivers version 550 or older, which have buggy and incomplete support for some features that spout2pw needs (they claim to support the required Vulkan extensions, which is why you don't get the more specific error message mentioned above, but then they're actually missing features that are required to make those extensions usable). If you use the Nvidia drivers, you need version 555 or newer (the newer the better, in general).
 
+## Failed to set up Vulkan for stream (c000023e)
+
+This probably means your PipeWire version is too old, although this should have been caught by the `spout2pw.sh` script. See the next section.
+
 ## Your PipeWire version is too old
 
 Some Linux distributions such as Linux Mint ship an old PipeWire version (1.0.x) which does not currently work properly with Spout2PW. These old versions also won't work properly with Nvidia GPUs (even things like window capture can randomly glitch). You can check your PipeWire version by running the `pipewire --version` command in a terminal. The minimum required version for Spout2PW to work properly is PipeWire 1.2.7.
