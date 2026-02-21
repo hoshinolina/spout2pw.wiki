@@ -29,8 +29,8 @@ This should say `Y`. If you see `N` instead, you need to enable it and then rebo
 For Ubuntu/Debian based distros:
 
 ```
-echo 'options nvidia-drm modeset=1' | sudo tee -a /etc/modprobe.d/nvidia-modeset.conf
-echo 'options nvidia-current-drm modeset=1' | sudo tee -a /etc/modprobe.d/nvidia-modeset.conf
+echo 'options nvidia-drm modeset=1' | sudo tee -a /etc/modprobe.d/nvidia-enable-modeset.conf
+echo 'options nvidia-current-drm modeset=1' | sudo tee -a /etc/modprobe.d/nvidia-enable-modeset.conf
 sudo update-initramfs -u -k all
 ```
 
@@ -43,6 +43,12 @@ For other distributions, please check your distribution documentation.
 This probably means you are using an old AMD card (GCN4 or older). The drivers [do not support this yet](https://gitlab.freedesktop.org/mesa/mesa/-/issues/5882). You will have to wait until this is supported, or use a newer GPU.
 
 AMD GCN5 and newer GPUs (RX Vega, 4-digit RX, or any Ryzen APU) are supported.
+
+## Failed to set up Vulkan for stream (c00000bb)
+
+This usually means that there is an issue with your GPU driver.
+
+Chances are you are using the Nvidia proprietary drivers version 550 or older, which have buggy and incomplete support for some features that spout2pw needs (they claim to support the required Vulkan extensions, which is why you don't get the more specific error message mentioned above, but then they're actually missing features that are required to make those extensions usable). If you use the Nvidia drivers, you need version 555 or newer (the newer the better, in general).
 
 ## Your PipeWire version is too old
 
