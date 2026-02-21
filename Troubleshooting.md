@@ -29,7 +29,7 @@ This should say `Y`. If you see `N` instead, you need to enable it and then rebo
 For Ubuntu/Debian based distros:
 
 ```
-echo 'options nvidia-drm modeset=1' | sudo tee /etc/modprobe.d/nvidia.conf                                                                                                                                                                                                          
+echo 'options nvidia-drm modeset=1' | sudo tee -a /etc/modprobe.d/nvidia.conf                                                                                                                                                                                                          
 sudo update-initramfs -u -k all
 ```
 
