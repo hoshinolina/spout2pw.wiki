@@ -55,9 +55,17 @@ The plugin is available directly in Fedora as a package called **obs-studio-plug
 
     sudo dnf install obs-studio-plugin-pwvideo
 
+### Arch (and CachyOS, etc.)
+
+The plugin is available as an [AUR package](https://aur.archlinux.org/packages/obs-pwvideo) (note: this package is maintained by a third party and may not always be fully up to date).
+
+### Ubuntu/Debian users
+
+A .deb package is available on the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). Note: the .deb build is not officially tested, it is provided as a convenience. It requires a relatively recent system, LTS distros may not work.
+
 ### Other distros
 
-You can try the binary package from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases), or build it yourself manually. A portable build that should just work for most users is coming soon.
+Use the portable plugin package from the [obs-pwvideo releases page](https://github.com/hoshinolina/obs-pwvideo/releases). It's named `obs-pwvideo-X.X.X-x86_64-ubuntu-gnu.tar.xz`, but it should work on other Linux distros as long as the system dependencies are recent enough. Extract it and move the **obs-pwvideo** folder into `~/.config/obs-studio/plugins/`.
 
 ## Usage
 
